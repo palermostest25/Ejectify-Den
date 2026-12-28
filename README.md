@@ -16,7 +16,9 @@ Ejectify is a Mac menu bar utility that helps prevent “Disk Not Ejected Proper
 
 ## Download
 
-Build it yourself from this repository.
+Download the latest version from [Releases](https://github.com/palermostest25/Ejectify-Den/releases/latest), unzip it and move Ejectify.app to Applications. Builds are ad-hoc signed and not notarized, so on first launch allow it under System Settings > Privacy & Security > Open Anyway. If macOS reports malware instead, do not bypass the warning.
+
+Or build it yourself from this repository.
 1. Clone Repo
 2. Open XCode Project
 3. Go to signing and capabilities, select your team for all three items

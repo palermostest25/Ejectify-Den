@@ -69,6 +69,12 @@ jobs:
               --preserve-metadata=entitlements,flags "$APP"
           fi
 
+      - name: Verify the signature
+        run: codesign --verify --deep --strict --verbose=2 build/Build/Products/Release/Ejectify.app
+
+      - name: Scan with XProtect rules
+        run: bash .github/scan-xprotect.sh build/Build/Products/Release/Ejectify.app
+
       - name: Package
         id: package
         run: |
@@ -114,10 +120,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION="${{ steps.package.outputs.version }}"
+          {
+            awk -v h="## $VERSION" '$0 == h {f=1; next} /^## / {f=0} f' CHANGELOG.md
+            echo
+            echo "This build is ad-hoc signed and not notarized by Apple, so macOS asks you to allow it on first launch: System Settings > Privacy & Security > Open Anyway. If macOS reports malware instead, do not bypass the warning."
+          } > "$RUNNER_TEMP/notes.md"
+
           gh release create "${{ steps.package.outputs.tag }}" \
             "updates/Ejectify-${{ steps.package.outputs.version }}.zip" \
             --title "Ejectify ${{ steps.package.outputs.version }}" \
-            --notes "See CHANGELOG.md for what changed." \
+            --notes-file "$RUNNER_TEMP/notes.md" \
             --verify-tag
 
       # Sparkle reads the appcast from the default branch, so it has to land there
