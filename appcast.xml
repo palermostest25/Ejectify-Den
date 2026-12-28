@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Ejectify</title>
+        <item>
+            <title>2.2.0</title>
+            <pubDate>Mon, 28 Dec 2026 04:55:52 -0000</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>2.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/palermostest25/Ejectify-Den/releases/download/v2.2.0/Ejectify-2.2.0.zip" length="3427575" type="application/octet-stream" sparkle:edSignature="e4VPtE1IaFzEOhZfCD2NtG7XqT6Pe8TC5I3wLJgY3TsWSMhinHKO3zXHmprcuZcX6ryU9s4VjLulA5ePZm9XCg=="/>
+        </item>
+    </channel>
+</rss>

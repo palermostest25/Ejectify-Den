@@ -144,10 +144,11 @@ jobs:
           git fetch origin main
           git checkout main
           cp updates/appcast.xml appcast.xml
-          if git diff --quiet -- appcast.xml; then
+          # Stage first: a plain diff ignores an appcast that is not tracked yet.
+          git add appcast.xml
+          if git diff --cached --quiet -- appcast.xml; then
             echo "Appcast unchanged."
             exit 0
           fi
-          git add appcast.xml
           git commit -m "Publish appcast for ${{ steps.package.outputs.tag }}"
           git push origin main
