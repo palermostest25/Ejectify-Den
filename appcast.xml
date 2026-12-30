@@ -3,12 +3,12 @@
     <channel>
         <title>Ejectify</title>
         <item>
-            <title>2.2.0</title>
-            <pubDate>Mon, 28 Dec 2026 04:55:52 -0000</pubDate>
-            <sparkle:version>22</sparkle:version>
-            <sparkle:shortVersionString>2.2.0</sparkle:shortVersionString>
+            <title>2.2.1</title>
+            <pubDate>Wed, 30 Dec 2026 04:16:34 +0000</pubDate>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>2.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/palermostest25/Ejectify-Den/releases/download/v2.2.0/Ejectify-2.2.0.zip" length="3427575" type="application/octet-stream" sparkle:edSignature="e4VPtE1IaFzEOhZfCD2NtG7XqT6Pe8TC5I3wLJgY3TsWSMhinHKO3zXHmprcuZcX6ryU9s4VjLulA5ePZm9XCg=="/>
+            <enclosure url="https://github.com/palermostest25/Ejectify-Den/releases/download/v2.2.1/Ejectify-2.2.1.zip" length="3427592" type="application/octet-stream" sparkle:edSignature="zUHCVFajPxTe+51IJs03YOQGXTRTQ5O0l+g6u9pFQYhNS17j//aetpTUsbgsbDRYoieQLU/cKJN/2nOq6CzcBA=="/>
         </item>
     </channel>
 </rss>
