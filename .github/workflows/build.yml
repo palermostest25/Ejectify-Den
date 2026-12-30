@@ -94,6 +94,11 @@ jobs:
       # Match every bundled Mach-O against Apple's current XProtect signatures, so a
       # build macOS would block as malware fails here instead of on a user's Mac.
       # This covers signature matches only, not notarization or revoked certificates.
+      # A valid signature does not prove the app starts: library validation can still
+      # reject a bundled framework at load time.
+      - name: Launch the app
+        run: bash .github/smoke-launch.sh build/Build/Products/Release/Ejectify.app
+
       - name: Scan with XProtect rules
         run: bash .github/scan-xprotect.sh build/Build/Products/Release/Ejectify.app
 

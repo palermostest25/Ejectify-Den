@@ -72,6 +72,11 @@ jobs:
       - name: Verify the signature
         run: codesign --verify --deep --strict --verbose=2 build/Build/Products/Release/Ejectify.app
 
+      # A valid signature does not prove the app starts: library validation can still
+      # reject a bundled framework at load time.
+      - name: Launch the app
+        run: bash .github/smoke-launch.sh build/Build/Products/Release/Ejectify.app
+
       - name: Scan with XProtect rules
         run: bash .github/scan-xprotect.sh build/Build/Products/Release/Ejectify.app
 
