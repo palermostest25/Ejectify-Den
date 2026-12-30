@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1
+
+- Fixed the downloadable app being unable to load its bundled update framework, which could stop it from launching.
+
 ## 2.2.0
 
 - Multiple unmount triggers can now be enabled at once.

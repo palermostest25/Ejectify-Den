@@ -59,15 +59,18 @@ jobs:
             PROVISIONING_PROFILE_SPECIFIER=""
 
       # Same LaunchAtLogin quirk the build workflow works around.
-      - name: Re-sign the bundled login item
+      - name: Re-sign the login item and app
         run: |
           APP=build/Build/Products/Release/Ejectify.app
           HELPER="$APP/Contents/Library/LoginItems/LaunchAtLoginHelper.app"
           if [ -d "$HELPER" ]; then
             codesign --force --sign - --timestamp=none "$HELPER"
-            codesign --force --sign - --timestamp=none \
-              --preserve-metadata=entitlements,flags "$APP"
           fi
+          # Ad-hoc code has no Team ID, so under the hardened runtime library
+          # validation refuses to load Sparkle.framework and the app dies at launch.
+          # Only these builds get the exemption; team-signed builds do not need it.
+          codesign --force --sign - --timestamp=none --options runtime \
+            --entitlements .github/adhoc.entitlements "$APP"
 
       - name: Verify the signature
         run: codesign --verify --deep --strict --verbose=2 build/Build/Products/Release/Ejectify.app
